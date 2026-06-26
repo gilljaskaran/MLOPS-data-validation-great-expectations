@@ -7,7 +7,7 @@ The `customer_data_expectations` suite (8 expectations) was run against
 checkpoint. **Overall result: FAILED** (0/8 expectations passed), confirming
 the dataset is messy as described in the assignment brief.
 
-> C:\Users\jaskaran\Desktop\computer vision\assignment2
+![GE validation results](GE%20validation%20results.png)
 
 | Expectation | Column | Result | Unexpected count | Unexpected % |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ the same category.*
 29 tests covering `load_csv`, `clean_phone`, and `validate_email` in
 [`tests/test_data_utils.py`](tests/test_data_utils.py) — **all 29 passed**.
 
-> "C:\Users\jaskaran\Desktop\computer vision\assignment2\pytest results.png"
+![pytest results](pytest%20results.png)
 
 ```
 ============================= test session starts =============================
