@@ -1,0 +1,66 @@
+[
+  {
+    "expectation_type": "expect_column_values_to_be_unique",
+    "column": "customer_id",
+    "success": false,
+    "unexpected_count": 568,
+    "unexpected_percent": 11.675231243576567,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_not_be_null",
+    "column": "customer_id",
+    "success": false,
+    "unexpected_count": 150,
+    "unexpected_percent": 2.991026919242273,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_be_between",
+    "column": "age",
+    "success": false,
+    "unexpected_count": 384,
+    "unexpected_percent": 7.8882497945768275,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_match_regex",
+    "column": "email",
+    "success": false,
+    "unexpected_count": 346,
+    "unexpected_percent": 7.559536814507319,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_not_be_null",
+    "column": "salary",
+    "success": false,
+    "unexpected_count": 425,
+    "unexpected_percent": 8.47457627118644,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_be_in_set",
+    "column": "country",
+    "success": false,
+    "unexpected_count": 301,
+    "unexpected_percent": 6.051467631684761,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_column_values_to_be_of_type",
+    "column": "signup_date",
+    "success": false,
+    "unexpected_count": 5001,
+    "unexpected_percent": 100.0,
+    "element_count": 5015
+  },
+  {
+    "expectation_type": "expect_table_row_count_to_be_between",
+    "column": null,
+    "success": false,
+    "unexpected_count": null,
+    "unexpected_percent": null,
+    "element_count": null
+  }
+]
