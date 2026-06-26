@@ -44,11 +44,6 @@ and the full interactive Data Docs are in
 | `signup_date` not parsed as datetime | signup_date | 5,001 of 5,015 (100%) | stored as string `M/D/YYYY` in the raw CSV, not a native datetime type |
 | Row count outside expected 500–1000 range | (table) | 5,015 rows | dataset is ~5–10x larger than the expected range |
 
-*Note: the assignment brief mentions salary stored as a string with dollar
-signs; in the supplied `customer_data(in).csv` the numeric salary values
-were already plain numbers (no `$`), but **negative salaries** were present
-(e.g. `-1000`, `-50000`), which is an out-of-range/invalid-value issue of
-the same category.*
 
 ## 3. pytest Unit Test Results
 
@@ -74,19 +69,19 @@ tests/test_data_utils.py::TestValidateEmail::... (14 cases) PASSED
 
 Of all the issues found, **the duplicate `customer_id` records (568 rows /
 ~11.7%) combined with the 15 exact duplicate rows** would most damage a
-downstream ML model. Duplicates silently inflate the effective weight of
-the affected customers in training, bias any train/test split (the same
-customer can leak into both sets, producing falsely optimistic validation
-scores), and skew aggregate statistics (e.g. mean salary, country
-distribution) used for feature engineering or imputation. Unlike missing
-values or out-of-range values — which are visible, easy to detect, and can
-be explicitly filtered or imputed — duplicates are easy to miss without a
-dedicated check, and their effect (overfitting to over-represented records,
-data leakage across splits) is subtle and can inflate reported model
-performance without anyone noticing until the model underperforms in
-production. This is precisely the kind of issue Great Expectations'
-`expect_column_values_to_be_unique` check is designed to catch automatically
-as part of an MLOps validation pipeline, before such data ever reaches model
+downstream ML model.The real weight of the evidence, even doubles.
+If there was an affected customer in training, then bias any train/test split (the same
+It is possible for customer to bleed through both sets, giving falsely optimistic validation.
+scores), or even descriptions of the underlying concepts or methods.scores), skew aggregate statistics (e.g. mean salary, country), or even descriptions of the underlying concepts or methods.
+Feature engineering/imputation (distribution) Unlike missing
+be corrected — are significantly more common.Values that are out of range, or out of range values that are visible and easy to detect and correct are vastly more common.
+Be filtered or imputed explicitly — dups are easy to be missed without a.
+dedicated check, and their impact (overfitting to over-represented records),
+Data leakage (due to splits) is extremely subtle and can overestimate the model.
+performance, where no one knows it was not optimal until the model fails the performance.
+production. This is, in fact, the type of challenge Great Expectations'
+The check `expect_column_values_to_be_unique` is made to detect problems automatically
+Prior to the data reaching model, as part of an MLOps validation pipeline.
 training.
 
 ## Files in this submission
